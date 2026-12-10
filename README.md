@@ -69,6 +69,10 @@ dsh plugin --profile web add <本目录绝对路径>
 
 - 状态文件:`%DSH_HOME%\dsh-plugin-masterprompt\state.json`
   - `templates` 模板库(含 `images` 参考图元数据);`selection` 各会话选择表;`defaultPersonaId` 新对话默认人设。
+  - `selection` **只记偏离默认的会话**:用的是默认人设就不写。原来每个会话创建都写一条,
+    而 life 插件每次活动都建一次后台 agent —— 实测攒到 420 条、28 KB,其中 417 条值和默认人设
+    一模一样。从 2026-12-10 起不再记默认值,旧条目一次性清掉(`selectionPruned` 标记),
+    并且整表上限 200 条。
 - 参考图原始字节:`%DSH_HOME%\dsh-plugin-masterprompt\images\<图片 id>.<ext>`;
   `state.json` 里只放元数据(名称、格式、字节数、描述、文件名)。
 - 模型侧的 durable 附件在 DSH 自己的附件目录里(内容寻址),插件不复制它。
